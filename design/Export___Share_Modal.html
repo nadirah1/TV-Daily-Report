@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TV Daily Report — Export &amp; Share</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#cbdbf5",
+            "primary-fixed-dim": "#b4c5ff",
+            "tertiary-container": "#007b71",
+            "primary-container": "#2563eb",
+            "primary": "#004ac6",
+            "secondary-container": "#8a4cfc",
+            "on-secondary-container": "#fffbff",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#dce9ff",
+            "tertiary": "#006058",
+            "tertiary-fixed": "#89f5e7",
+            "on-tertiary-container": "#b3fff3",
+            "surface-container-highest": "#d3e4fe",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#00174b",
+            "secondary": "#712ae2",
+            "surface-container": "#e5eeff",
+            "inverse-primary": "#b4c5ff",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed": "#eaddff",
+            "primary-fixed": "#dbe1ff",
+            "background": "#f8f9ff",
+            "inverse-surface": "#213145",
+            "outline-variant": "#c3c6d7",
+            "surface-tint": "#0053db",
+            "surface-container-low": "#eff4ff",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "error": "#ba1a1a",
+            "on-surface": "#0b1c30",
+            "on-primary-container": "#eeefff",
+            "error-container": "#ffdad6",
+            "surface-variant": "#d3e4fe",
+            "on-tertiary-fixed-variant": "#005049",
+            "surface": "#f8f9ff",
+            "secondary-fixed-dim": "#d2bbff",
+            "outline": "#737686",
+            "tertiary-fixed-dim": "#6bd8cb",
+            "on-surface-variant": "#434655",
+            "inverse-on-surface": "#eaf1ff",
+            "on-background": "#0b1c30",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#25005a",
+            "on-tertiary-fixed": "#00201d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen relative overflow-hidden">
+<!-- Background: Daily Performance Dashboard (Dimmed behind modal) -->
+<div class="min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full bg-surface-container-lowest shadow-sm z-10">
+<div class="flex justify-between items-center w-full px-8 max-w-7xl mx-auto h-16">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">live_tv</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">TV Daily Pulse</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-3 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-200">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_today</span>
+<span>Mon, 14 Dec 2026</span>
+</button>
+<button class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-all duration-200">
+            Update Data
+          </button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span>Export / Share</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Dashboard Content Canvas (Blurred / Dimmed context) -->
+<main class="max-w-7xl w-full mx-auto px-8 py-6 grid grid-cols-12 gap-6">
+<!-- 4-up KPI Row -->
+<div class="col-span-3 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Overall Viewership</p>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface tabular-nums">1.42M</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">▲ +6.2%</span>
+</div>
+</div>
+<div class="col-span-3 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Overall Share</p>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface tabular-nums">24.8%</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">▲ +1.4%</span>
+</div>
+</div>
+<div class="col-span-3 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Primetime Peak</p>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface tabular-nums">2.18M</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">▲ +9.1%</span>
+</div>
+</div>
+<div class="col-span-3 bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Avg. Time Spent</p>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface tabular-nums">42m</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">▼ -1.2%</span>
+</div>
+</div>
+<!-- Placeholder Dashboard Charts -->
+<div class="col-span-8 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 h-80">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Half-Hour Audience Curve</h2>
+</div>
+<div class="col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 h-80">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Channel Share Breakdown</h2>
+</div>
+</main>
+</div>
+<!-- Dimmed Backdrop -->
+<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-[2px] z-30 flex items-center justify-center p-6">
+<!-- Centered Export & Share Modal -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl w-full max-w-[820px] max-h-[921px] flex flex-col shadow-2xl overflow-hidden z-40">
+<!-- Modal Header & Tabs -->
+<div class="px-6 pt-5 border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Export &amp; Share Report</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Monday, 14 Dec 2026 • Daily Performance Summary</p>
+</div>
+<button aria-label="Close modal" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- 2 Tabs -->
+<div class="flex items-center gap-6" role="tablist">
+<button aria-selected="true" class="pb-3 border-b-2 border-primary-container text-primary-container font-title-md text-title-md flex items-center gap-2 transition-colors" id="tab-pdf" onclick="switchTab('pdf')" role="tab">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>PDF Preview</span>
+</button>
+<button aria-selected="false" class="pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-title-md text-title-md flex items-center gap-2 transition-colors" id="tab-text" onclick="switchTab('text')" role="tab">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Text Summary (WhatsApp/Email)</span>
+</button>
+</div>
+</div>
+<!-- Modal Body -->
+<div class="flex-1 overflow-y-auto bg-surface-container-low p-6">
+<!-- Tab 1: PDF Preview -->
+<div class="flex justify-center" id="panel-pdf">
+<!-- Crisp White Paper Sheet -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-md w-full max-w-[660px] p-8 space-y-6">
+<!-- Report Header -->
+<div class="flex items-start justify-between border-b border-outline-variant pb-4">
+<div>
+<div class="flex items-center gap-2">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-wider">Executive Broadcast Brief</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">TV Daily Pulse — Monday, 14 Dec 2026</h2>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Own Channel</span>
+</div>
+<!-- 2 KPIs -->
+<div class="grid grid-cols-2 gap-4">
+<div class="border border-outline-variant rounded-lg p-4 bg-surface-bright">
+<p class="font-label-md text-label-md text-on-surface-variant">Overall Viewership</p>
+<div class="mt-1.5 flex items-baseline gap-2.5">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">1.42M</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm tabular-nums">▲ +6.2%</span>
+</div>
+</div>
+<div class="border border-outline-variant rounded-lg p-4 bg-surface-bright">
+<p class="font-label-md text-label-md text-on-surface-variant">Overall Share</p>
+<div class="mt-1.5 flex items-baseline gap-2.5">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">24.8%</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm tabular-nums">▲ +1.4%</span>
+</div>
+</div>
+</div>
+<!-- Key Highlights Numbered List -->
+<div>
+<h3 class="font-title-md text-title-md text-on-surface mb-2.5">Key Highlights</h3>
+<ol class="space-y-2 font-body-sm text-body-sm text-on-surface-variant list-decimal list-inside">
+<li><span class="text-on-surface font-medium">Evening News at 8:00 PM</span> led the primetime slot with 2.18M viewers (+9.1% vs. 7-day avg).</li>
+<li><span class="text-on-surface font-medium">Prime Drama Special</span> captured 27.4% audience share, outperforming Competitor A by 4.6 pts.</li>
+<li><span class="text-on-surface font-medium">Late Night Recap</span> retained 84% of lead-in audience, lifting 11:00 PM–12:00 AM share to 21.2%.</li>
+</ol>
+</div>
+<!-- Primetime Performance (7:00 PM – 12:00 AM) Table -->
+<div>
+<h3 class="font-title-md text-title-md text-on-surface mb-2.5">Primetime Performance (7:00 PM – 12:00 AM)</h3>
+<div class="border border-outline-variant rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-2 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase">Time Slot</th>
+<th class="py-2 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase">Program</th>
+<th class="py-2 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase text-right">Viewers</th>
+<th class="py-2 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase text-right">Share</th>
+<th class="py-2 px-3 font-label-sm text-label-sm text-on-surface-variant uppercase text-right">vs. Avg</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm">
+<tr>
+<td class="py-2 px-3 text-on-surface-variant tabular-nums">7:00 – 8:00 PM</td>
+<td class="py-2 px-3 text-on-surface font-medium">Daily Briefing</td>
+<td class="py-2 px-3 text-on-surface text-right tabular-nums">1.28M</td>
+<td class="py-2 px-3 text-on-surface text-right tabular-nums">22.5%</td>
+<td class="py-2 px-3 text-right"><span class="text-tertiary font-medium tabular-nums">+3.8%</span></td>
+</tr>
+<tr>
+<td class="py-2 px-3 text-on-surface-variant tabular-nums">8:00 – 9:00 PM</td>
+<td class="py-2 px-3 text-on-surface font-medium">Evening News</td>
+<td class="py-2 px-3 text-on-surface text-right tabular-nums">2.18M</td>
+<td class="py-2 px-3 text-on-surface text-right tabular-nums">28.9%</td>
+<td class="py-2 px-3 text-right"><span class="text-tertiary font-medium tabular-nums">+9.1%</span></td>
+</tr>
+<tr>
+<td class="py-2 px-3 text-on-surface-variant tabular-nums">9:00 – 10:30 PM</td>
+<td class="py-2 px-3 text-on-surface font-medium">Prime Drama Special</td>
+<td class="py-2 px-3 text-on-surface text-right tabular-nums">1.94M</td>
+<td class="py-2 px-3 text-on-surface text-right tabular-nums">27.4%</td>
+<td class="py-2 px-3 text-right"><span class="text-tertiary font-medium tabular-nums">+5.4%</span></td>
+</tr>
+<tr>
+<td class="py-2 px-3 text-on-surface-variant tabular-nums">10:30 – 12:00 AM</td>
+<td class="py-2 px-3 text-on-surface font-medium">Late Night Recap</td>
+<td class="py-2 px-3 text-on-surface text-right tabular-nums">0.98M</td>
+<td class="py-2 px-3 text-on-surface text-right tabular-nums">21.2%</td>
+<td class="py-2 px-3 text-right"><span class="text-error font-medium tabular-nums">-1.1%</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab 2: Text Summary (Hidden by default) -->
+<div class="hidden" id="panel-text">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 font-body-md text-body-md text-on-surface whitespace-pre-line leading-relaxed">📊 *TV Daily Pulse — Monday, 14 Dec 2026*
+
+• *Overall Viewership:* 1.42M (▲ +6.2%)
+• *Overall Share:* 24.8% (▲ +1.4%)
+
+*Key Highlights:*
+1. Evening News (8:00 PM) led primetime with 2.18M viewers (+9.1% vs. 7-day avg).
+2. Prime Drama Special captured 27.4% share, outperforming Competitor A by 4.6 pts.
+3. Late Night Recap retained 84% of lead-in audience (21.2% share).</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-6 py-2.5 border-t border-outline-variant bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-tertiary">table_chart</span><span class="font-body-sm text-body-sm text-on-surface-variant">Included Attachment: <span class="font-medium text-on-surface">ratings_14Dec2026.gsheet</span></span></div><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">check_circle</span><span>Included</span></span></div><div class="px-6 py-4 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-end gap-3">
+<button class="px-4 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors flex items-center gap-2" onclick="copySummary()">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span>Copy Text Summary</span>
+</button>
+<button class="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors flex items-center gap-2" onclick="downloadPdf()">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Download PDF</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Subtle Green Toast Notification (Bottom-Right) -->
+<div class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-lg bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant shadow-lg" id="toast">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-title-md text-title-md" id="toast-message">Report ready to share!</span>
+</div>
+<script>
+    function switchTab(tab) {
+      const pdfTab = document.getElementById('tab-pdf');
+      const textTab = document.getElementById('tab-text');
+      const pdfPanel = document.getElementById('panel-pdf');
+      const textPanel = document.getElementById('panel-text');
+
+      if (tab === 'pdf') {
+        pdfTab.classList.add('border-primary-container', 'text-primary-container');
+        pdfTab.classList.remove('border-transparent', 'text-on-surface-variant');
+        textTab.classList.remove('border-primary-container', 'text-primary-container');
+        textTab.classList.add('border-transparent', 'text-on-surface-variant');
+        pdfPanel.classList.remove('hidden');
+        textPanel.classList.add('hidden');
+      } else {
+        textTab.classList.add('border-primary-container', 'text-primary-container');
+        textTab.classList.remove('border-transparent', 'text-on-surface-variant');
+        pdfTab.classList.remove('border-primary-container', 'text-primary-container');
+        pdfTab.classList.add('border-transparent', 'text-on-surface-variant');
+        textPanel.classList.remove('hidden');
+        pdfPanel.classList.add('hidden');
+      }
+    }
+
+    function showToast(msg) {
+      document.getElementById('toast-message').textContent = msg;
+    }
+
+    function copySummary() {
+      const text = document.getElementById('panel-text').innerText.trim();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+      }
+      showToast('Text summary copied to clipboard!');
+    }
+
+    function downloadPdf() {
+      showToast('Downloading TV_Daily_Pulse_14Dec2026.pdf...');
+    }
+  </script>
+
+
+</body></html>

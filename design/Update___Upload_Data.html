@@ -1,0 +1,517 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Update Daily Report — TV Daily Report</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#cbdbf5",
+            "primary-fixed-dim": "#b4c5ff",
+            "tertiary-container": "#007b71",
+            "primary-container": "#2563eb",
+            "primary": "#004ac6",
+            "secondary-container": "#8a4cfc",
+            "on-secondary-container": "#fffbff",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#dce9ff",
+            "tertiary": "#006058",
+            "tertiary-fixed": "#89f5e7",
+            "on-tertiary-container": "#b3fff3",
+            "surface-container-highest": "#d3e4fe",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#00174b",
+            "secondary": "#712ae2",
+            "surface-container": "#e5eeff",
+            "inverse-primary": "#b4c5ff",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed": "#eaddff",
+            "primary-fixed": "#dbe1ff",
+            "background": "#f8f9ff",
+            "inverse-surface": "#213145",
+            "outline-variant": "#c3c6d7",
+            "surface-tint": "#0053db",
+            "surface-container-low": "#eff4ff",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "error": "#ba1a1a",
+            "on-surface": "#0b1c30",
+            "on-primary-container": "#eeefff",
+            "error-container": "#ffdad6",
+            "surface-variant": "#d3e4fe",
+            "on-tertiary-fixed-variant": "#005049",
+            "surface": "#f8f9ff",
+            "secondary-fixed-dim": "#d2bbff",
+            "outline": "#737686",
+            "tertiary-fixed-dim": "#6bd8cb",
+            "on-surface-variant": "#434655",
+            "inverse-on-surface": "#eaf1ff",
+            "on-background": "#0b1c30",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#25005a",
+            "on-tertiary-fixed": "#00201d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen antialiased">
+<!-- Top Task Header -->
+<header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">upload_file</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Update Daily Report</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">TV Daily Report • Primetime Ratings &amp; Competitive Data Import</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors" onclick="window.history.back()" type="button">
+          Cancel
+        </button>
+<button class="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-colors flex items-center gap-2" id="generateBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>Generate &amp; Update Dashboard</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-7xl mx-auto px-8 py-8 space-y-6">
+<!-- Section 1: Drag-and-Drop File Upload Box -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">1. Import Ratings Spreadsheet</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Upload daily Kantar / Nielsen Excel (.xlsx) or CSV (.csv) export to auto-populate primetime slots.</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+          Supported: .xlsx, .xls, .csv
+        </span>
+</div>
+<div class="border-2 border-dashed border-outline-variant rounded-lg bg-surface-bright p-8 flex flex-col md:flex-row items-center justify-between gap-6 transition-colors hover:border-primary-container" id="dropZone">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-title-lg text-title-lg text-on-surface" id="uploadStatusText">ratings_14Dec2026.xlsx uploaded — 5 primetime slots detected</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Last parsed at 08:42 AM • Drag and drop a new file here to replace current dataset
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<input accept=".xlsx,.xls,.csv" class="hidden" id="fileInput" type="file">
+<button class="px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors flex items-center gap-2" id="chooseFileBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Choose Excel/CSV File</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Section 2: Quick-Edit Data Table (7:00 PM – 12:00 AM) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">2. Primetime Quick-Edit Table (7:00 PM – 12:00 AM)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Review or adjust Own Channel and competitor figures. Auto-Variance updates in real time against 7-day average.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Multiple programs per slot supported • Programs &lt; 5 mins excluded</p></div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md">Own Channel</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-secondary font-label-md text-label-md">Channel B</span>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md">Channel C</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed font-label-md text-label-md">Channel D</span>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md">Channel E</span>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-low transition-colors inline-flex items-center gap-1" type="button"><span class="material-symbols-outlined text-[15px]">edit</span><span>Edit Channels</span></button></div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-bright border-b border-outline-variant">
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider w-24">Slot</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-primary-fixed-variant uppercase tracking-wider min-w-[260px]">Own Channel Program &amp; Viewership</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider w-40">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">lock</span>
+<span>Auto-Variance</span>
+</div>
+</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-secondary uppercase tracking-wider min-w-[170px]">Channel B</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-error-container uppercase tracking-wider min-w-[170px]">Channel C</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-secondary-fixed uppercase tracking-wider min-w-[170px]">Channel D</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-tertiary-fixed-variant uppercase tracking-wider min-w-[170px]">Channel E</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="ratingsTableBody">
+<!-- Row 1: 7 PM -->
+<tr class="hover:bg-surface-bright transition-colors" data-baseline="1.11">
+<td class="py-4 px-4 align-top">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">7:00 PM</span>
+<div class="font-body-sm text-body-sm text-on-surface-variant">19:00–20:00</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Berita Perdana">
+<input class="own-viewership w-24 rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-title-md text-title-md text-on-surface text-right tabular-nums focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="1.18M">
+</div>
+<button class="text-xs font-medium text-primary hover:underline flex items-center gap-1 mt-1.5" type="button">+ Add Program</button></td>
+<td class="py-4 px-4 align-top">
+<span class="variance-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md tabular-nums">
+                  ▲ +6.3%
+                </span>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">Ch B</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Buletin Utama (0.94M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Ch C</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Warta Malam (0.62M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed font-label-sm text-label-sm">Ch D</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Prime News (0.48M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Ch E</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Sukan Kini (0.31M)">
+</div>
+</td>
+</tr>
+<!-- Row 2: 8 PM -->
+<tr class="hover:bg-surface-bright transition-colors" data-baseline="1.52">
+<td class="py-4 px-4 align-top">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">8:00 PM</span>
+<div class="font-body-sm text-body-sm text-on-surface-variant">20:00–21:00</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Drama Senja: Kasih">
+<input class="own-viewership w-24 rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-title-md text-title-md text-on-surface text-right tabular-nums focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="1.65M">
+</div>
+<button class="text-xs font-medium text-primary hover:underline flex items-center gap-1 mt-1.5" type="button">+ Add Program</button></td>
+<td class="py-4 px-4 align-top">
+<span class="variance-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md tabular-nums">
+                  ▲ +8.6%
+                </span>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">Ch B</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Cinta Hati (1.12M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Ch C</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Misteri Kota (0.78M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed font-label-sm text-label-sm">Ch D</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Asia Cinema (0.55M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Ch E</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Liga Super (0.64M)">
+</div>
+</td>
+</tr>
+<!-- Row 3: 9 PM -->
+<tr class="hover:bg-surface-bright transition-colors" data-baseline="1.45">
+<td class="py-4 px-4 align-top">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">9:00 PM</span>
+<div class="font-body-sm text-body-sm text-on-surface-variant">21:00–22:00</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Mega Movie: Ops">
+<input class="own-viewership w-24 rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-title-md text-title-md text-on-surface text-right tabular-nums focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="1.42M">
+</div>
+<button class="text-xs font-medium text-primary hover:underline flex items-center gap-1 mt-1.5" type="button">+ Add Program</button></td>
+<td class="py-4 px-4 align-top">
+<span class="variance-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md tabular-nums">
+                  ▼ -2.1%
+                </span>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">Ch B</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Vokal Mania (1.35M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Ch C</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Aksi Malam (0.81M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed font-label-sm text-label-sm">Ch D</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="K-Drama Hit (0.72M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Ch E</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Docu Malaysia (0.41M)">
+</div>
+</td>
+</tr>
+<!-- Row 4: 10 PM -->
+<tr class="hover:bg-surface-bright transition-colors" data-baseline="0.98">
+<td class="py-4 px-4 align-top">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">10:00 PM</span>
+<div class="font-body-sm text-body-sm text-on-surface-variant">22:00–23:00</div>
+</td>
+<td class="py-4 px-4 align-top"><div class="flex items-center gap-2"><input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Nightline"><input class="own-viewership w-24 rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-title-md text-title-md text-on-surface text-right tabular-nums focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="1.04M"></div><button class="text-xs font-medium text-primary hover:underline flex items-center gap-1 mt-1.5" type="button">+ Add Program</button></td>
+<td class="py-4 px-4 align-top">
+<span class="variance-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md tabular-nums">
+                  ▲ +6.1%
+                </span>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">Ch B</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Bual Bicara (0.76M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Ch C</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Komedi Larut (0.54M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed font-label-sm text-label-sm">Ch D</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Late Flick (0.49M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Ch E</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="EPL Highlights (0.38M)">
+</div>
+</td>
+</tr>
+<!-- Row 5: 11 PM -->
+<tr class="hover:bg-surface-bright transition-colors" data-baseline="0.62">
+<td class="py-4 px-4 align-top">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">11:00 PM</span>
+<div class="font-body-sm text-body-sm text-on-surface-variant">23:00–00:00</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Late Show: Muzik">
+<input class="own-viewership w-24 rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1.5 font-title-md text-title-md text-on-surface text-right tabular-nums focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="0.61M">
+</div>
+<button class="text-xs font-medium text-primary hover:underline flex items-center gap-1 mt-1.5" type="button">+ Add Program</button></td>
+<td class="py-4 px-4 align-top">
+<span class="variance-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md tabular-nums">
+                  ▼ -1.6%
+                </span>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm">Ch B</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Berita Tengah (0.45M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Ch C</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Ulangan Drama (0.33M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed font-label-sm text-label-sm">Ch D</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Anime Night (0.29M)">
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="space-y-1.5">
+<span class="inline-block px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">Ch E</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-2.5 py-1 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Replay Match (0.24M)">
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Section 3: Key Highlights (Max 5 Points) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">3. Key Highlights (Max 5 Points)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Executive summary bullets displayed at the top of the daily PDF and dashboard report.</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">5 / 5 Active</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md flex items-center justify-center shrink-0">1</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Drama Senja: Kasih peaked at 1.65M viewers (+8.6% vs 7-day avg), leading the 8:00 PM slot nationwide.">
+</div>
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md flex items-center justify-center shrink-0">2</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Berita Perdana maintained #1 news share at 7:00 PM with 1.18M viewers, outperforming Channel B by 240K.">
+</div>
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md flex items-center justify-center shrink-0">3</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="9:00 PM Mega Movie: Ops saw a slight -2.1% dip against Channel B's Vokal Mania finale (1.35M).">
+</div>
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md flex items-center justify-center shrink-0">4</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Nightline rebounded at 10:00 PM (+6.1%), driven by strong urban Malay and Klang Valley audience retention.">
+</div>
+<div class="flex items-center gap-3">
+<span class="w-7 h-7 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md flex items-center justify-center shrink-0">5</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="text" value="Overall primetime channel share closed at 31.4%, up +1.8 pts compared to last Monday's benchmark.">
+</div>
+</div>
+</section>
+</main>
+<script>
+    // File upload interaction
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const chooseFileBtn = document.getElementById('chooseFileBtn');
+    const uploadStatusText = document.getElementById('uploadStatusText');
+
+    chooseFileBtn.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        uploadStatusText.textContent = `${e.target.files[0].name} uploaded — 5 primetime slots detected`;
+      }
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-primary-container', 'bg-surface-container-low');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-primary-container', 'bg-surface-container-low');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-primary-container', 'bg-surface-container-low');
+      if (e.dataTransfer.files.length > 0) {
+        uploadStatusText.textContent = `${e.dataTransfer.files[0].name} uploaded — 5 primetime slots detected`;
+      }
+    });
+
+    // Real-time Auto-Variance recalculation
+    document.querySelectorAll('.own-viewership').forEach((input) => {
+      input.addEventListener('input', (e) => {
+        const row = e.target.closest('tr');
+        const baseline = parseFloat(row.dataset.baseline);
+        const val = parseFloat(e.target.value.replace(/[^0-9.]/g, ''));
+        const badge = row.querySelector('.variance-badge');
+        if (!isNaN(val) && baseline > 0) {
+          const pct = ((val - baseline) / baseline) * 100;
+          const formatted = (pct >= 0 ? '▲ +' : '▼ ') + pct.toFixed(1) + '%';
+          badge.textContent = formatted;
+          if (pct >= 0) {
+            badge.className = 'variance-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md tabular-nums';
+          } else {
+            badge.className = 'variance-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md tabular-nums';
+          }
+        }
+      });
+    });
+
+    // Generate & Update Dashboard feedback
+    document.getElementById('generateBtn').addEventListener('click', function () {
+      const original = this.innerHTML;
+      this.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span><span>Dashboard Updated</span>';
+      setTimeout(() => {
+        this.innerHTML = original;
+      }, 2000);
+    });
+  </script>
+
+
+</body></html>

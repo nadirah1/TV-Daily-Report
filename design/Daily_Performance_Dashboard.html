@@ -1,0 +1,700 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TV Daily Pulse — Daily Performance Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#cbdbf5",
+            "primary-fixed-dim": "#b4c5ff",
+            "tertiary-container": "#007b71",
+            "primary-container": "#2563eb",
+            "primary": "#004ac6",
+            "secondary-container": "#8a4cfc",
+            "on-secondary-container": "#fffbff",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#dce9ff",
+            "tertiary": "#006058",
+            "tertiary-fixed": "#89f5e7",
+            "on-tertiary-container": "#b3fff3",
+            "surface-container-highest": "#d3e4fe",
+            "on-primary": "#ffffff",
+            "on-primary-fixed": "#00174b",
+            "secondary": "#712ae2",
+            "surface-container": "#e5eeff",
+            "inverse-primary": "#b4c5ff",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed": "#eaddff",
+            "primary-fixed": "#dbe1ff",
+            "background": "#f8f9ff",
+            "inverse-surface": "#213145",
+            "outline-variant": "#c3c6d7",
+            "surface-tint": "#0053db",
+            "surface-container-low": "#eff4ff",
+            "on-primary-fixed-variant": "#003ea8",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "error": "#ba1a1a",
+            "on-surface": "#0b1c30",
+            "on-primary-container": "#eeefff",
+            "error-container": "#ffdad6",
+            "surface-variant": "#d3e4fe",
+            "on-tertiary-fixed-variant": "#005049",
+            "surface": "#f8f9ff",
+            "secondary-fixed-dim": "#d2bbff",
+            "outline": "#737686",
+            "tertiary-fixed-dim": "#6bd8cb",
+            "on-surface-variant": "#434655",
+            "inverse-on-surface": "#eaf1ff",
+            "on-background": "#0b1c30",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#25005a",
+            "on-tertiary-fixed": "#00201d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "title-lg": ["Inter"]
+          },
+          "fontSize": {
+            "title-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-30 w-full bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full px-8 max-w-7xl mx-auto h-16">
+<!-- Brand Logo -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">tv</span>
+</div>
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight">TV Daily Pulse</span>
+</div>
+<!-- Trailing Controls & Actions -->
+<div class="flex items-center gap-3">
+<!-- Date Picker -->
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-lg font-label-lg text-on-surface hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]" id="headerDateBtn" onclick="showToast('Date range selector: ' + document.getElementById('headerDateText').textContent)" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_today</span>
+<span id="headerDateText">14 Dec 2026</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+</button>
+<!-- Secondary Action -->
+<button class="px-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-lg font-label-lg text-on-surface hover:bg-surface-container-low transition-all duration-200 active:scale-[0.98]" onclick="showToast('Refreshing daily ratings data...')" type="button">
+          Update Data
+        </button>
+<!-- Primary Action -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg hover:bg-primary transition-all duration-200 active:scale-[0.98]" onclick="showToast('Preparing PDF report for export...')" type="button">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span>Export / Share</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-8 py-6 space-y-6">
+<!-- Global Date Switcher -->
+<div class="flex flex-wrap items-center gap-2" id="globalDateTabs">
+<button class="date-tab px-3.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low text-label-md font-label-md transition-colors" data-date="11 Dec" onclick="selectDate('11 Dec')" type="button">11 Dec</button>
+<button class="date-tab px-3.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low text-label-md font-label-md transition-colors" data-date="12 Dec" onclick="selectDate('12 Dec')" type="button">12 Dec</button>
+<button class="date-tab px-3.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low text-label-md font-label-md transition-colors" data-date="13 Dec" onclick="selectDate('13 Dec')" type="button">13 Dec</button>
+<button class="date-tab px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary text-label-md font-label-md transition-colors" data-date="14 Dec" onclick="selectDate('14 Dec')" type="button">14 Dec</button>
+</div>
+<!-- Top Section: 2-Column Layout -->
+<section class="grid grid-cols-12 gap-6">
+<!-- Left Column: 2 Large KPI Metric Cards -->
+<div class="col-span-12 lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-6">
+<!-- KPI Card 1: Overall Viewership -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-2">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase">Current Day Viewership</span>
+<span class="material-symbols-outlined text-[20px] text-primary-container shrink-0">visibility</span>
+</div>
+<div class="my-4">
+<div class="text-display-lg font-display-lg text-on-surface tabular-nums" id="kpiViewershipValue">1.42M</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Total primetime reach</p>
+</div>
+<div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-md font-label-md" id="kpiViewershipBadge">▲ +6.2% vs yesterday</span>
+</div>
+<div class="mt-4"><div class="flex items-center justify-between mb-1"><span class="text-label-sm font-label-sm text-on-surface-variant">7-day trend</span></div><svg class="w-full h-8 overflow-visible" viewBox="0 0 140 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="7-day viewership trend"><defs><linearGradient id="sparkGrad1" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"></stop><stop offset="100%" stop-color="#2563eb" stop-opacity="0"></stop></linearGradient></defs><path d="M0 24 L23 21 L46 25 L70 16 L93 18 L116 11 L140 6 L140 32 L0 32 Z" fill="url(#sparkGrad1)"></path><path d="M0 24 L23 21 L46 25 L70 16 L93 18 L116 11 L140 6" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="140" cy="6" r="2.5" fill="#2563eb"></circle></svg></div><div class="mt-4 pt-3 border-t border-outline-variant/50 flex items-center justify-between text-body-sm font-body-sm"><span class="text-on-surface-variant">Overall YTD</span><span class="font-semibold text-on-surface tabular-nums">1.35M</span></div></div>
+<!-- KPI Card 2: Overall Share -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between gap-2">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase">Current Day Share</span>
+<span class="material-symbols-outlined text-[20px] text-primary-container shrink-0">pie_chart</span>
+</div>
+<div class="my-4">
+<div class="text-display-lg font-display-lg text-on-surface tabular-nums" id="kpiShareValue">24.8%</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">National market share</p>
+</div>
+<div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-md font-label-md" id="kpiShareBadge">▲ +1.4% vs yesterday</span>
+</div>
+<div class="mt-4"><div class="flex items-center justify-between mb-1"><span class="text-label-sm font-label-sm text-on-surface-variant">7-day trend</span></div><svg class="w-full h-8 overflow-visible" viewBox="0 0 140 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="7-day share trend"><defs><linearGradient id="sparkGrad2" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#006058" stop-opacity="0.22"></stop><stop offset="100%" stop-color="#006058" stop-opacity="0"></stop></linearGradient></defs><path d="M0 22 L23 24 L46 19 L70 20 L93 14 L116 12 L140 7 L140 32 L0 32 Z" fill="url(#sparkGrad2)"></path><path d="M0 22 L23 24 L46 19 L70 20 L93 14 L116 12 L140 7" stroke="#006058" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="140" cy="7" r="2.5" fill="#006058"></circle></svg></div><div class="mt-4 pt-3 border-t border-outline-variant/50 flex items-center justify-between text-body-sm font-body-sm"><span class="text-on-surface-variant">Overall YTD</span><span class="font-semibold text-on-surface tabular-nums">23.4%</span></div></div>
+</div>
+<!-- Right Column: Key Highlights Card -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-primary-container">cloud_download</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Key Highlights</h2>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" id="editHighlightsBtn" onclick="toggleEditHighlights()" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span id="editHighlightsLabel">Edit</span>
+</button>
+</div>
+<ol class="space-y-2.5 text-body-md font-body-md text-on-surface" id="highlightsList">
+<li class="flex items-start gap-3">
+<span class="flex-shrink-0 w-5 h-5 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm flex items-center justify-center mt-0.5">1</span>
+<span><strong>Drama Senja (8:00 PM)</strong> led all primetime slots with <strong>1.65M</strong> viewers and a <strong>28.1%</strong> share, up 4.2% week-on-week.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="flex-shrink-0 w-5 h-5 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm flex items-center justify-center mt-0.5">2</span>
+<span><strong>Berita Perdana (7:00 PM)</strong> maintained strong early-evening momentum at <strong>1.18M</strong>, outperforming Channel B's news bulletin by 240K viewers.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="flex-shrink-0 w-5 h-5 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm flex items-center justify-center mt-0.5">3</span>
+<span><strong>Konsert Mingguan (9:00 PM)</strong> captured <strong>1.52M</strong> viewers despite stiff competition from Channel B's live reality finale.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="flex-shrink-0 w-5 h-5 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm flex items-center justify-center mt-0.5">4</span>
+<span><strong>Buletin Malam (10:00 PM)</strong> posted a <strong>+2.1%</strong> share gain, driven by high retention from the 9:00 PM concert lead-in.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="flex-shrink-0 w-5 h-5 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm flex items-center justify-center mt-0.5">5</span>
+<span>Late-night talk show <strong>Bicara Rakyat (11:00 PM)</strong> dipped slightly (<strong>-1.8%</strong>) against Channel C's blockbuster movie rerun.</span>
+</li>
+</ol><div class="mt-4 pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-2"><div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant"><span class="material-symbols-outlined text-[18px] text-tertiary">table_chart</span><span class="text-body-sm font-body-sm text-on-surface">Attachment: <strong class="font-semibold" id="attachmentFilename">ratings_14Dec2026.gsheet</strong></span></div><button class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors" id="openSheetBtn" onclick="showToast('Opening ' + document.getElementById('attachmentFilename').textContent + '...')" type="button"><span>Open Sheet</span><span class="material-symbols-outlined text-[16px]">open_in_new</span></button></div>
+</div>
+</section>
+<!-- Bottom Section: Full-Width Primetime Performance Table -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<!-- Table Header Bar -->
+<div class="px-6 py-4 border-b border-outline-variant flex flex-wrap items-center justify-between gap-4 sticky top-16 z-20 bg-surface-container-lowest">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Primetime Performance (7:00 PM – 12:00 AM)</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">Hourly head-to-head comparison across Own Channel and top 4 national competitors</p>
+</div>
+<!-- Channel Legend -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary text-label-sm font-label-sm">Own Channel</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm">Channel B</span>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm">Channel C</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/15 text-secondary text-label-sm font-label-sm">Channel D</span>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm">Channel E</span>
+</div>
+</div>
+<!-- Responsive Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface border-b border-outline-variant sticky top-0 z-10">
+<th class="py-3 px-6 text-label-md font-label-md text-on-surface-variant uppercase w-32">Time Slot</th>
+<th class="py-3 px-6 text-label-md font-label-md text-primary uppercase bg-surface-container-low w-80">Own Channel</th>
+<th class="py-3 px-6 text-label-md font-label-md text-on-surface-variant uppercase">Competitor Programs</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="primetimeTableBody">
+<!-- Row 1: 7:00 PM -->
+<tr class="hover:bg-surface/60 transition-colors">
+<td class="py-4 px-6 align-top">
+<span class="text-title-md font-title-md text-on-surface tabular-nums">7:00 PM</span>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">19:00 – 20:00</div>
+</td>
+<td class="py-4 px-6 align-top bg-surface-container-low/70">
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary text-label-sm font-label-sm">Own Channel</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm tabular-nums">▲ +3.1%</span>
+</div>
+<div class="text-title-lg font-title-lg text-on-surface">Berita Perdana</div>
+<div class="flex items-center gap-4 mt-2 text-body-sm font-body-sm text-on-surface-variant tabular-nums">
+<span>Viewership: <strong class="text-on-surface font-semibold">1.18M</strong></span>
+<span>Share: <strong class="text-on-surface font-semibold">22.4%</strong></span>
+</div>
+</td>
+<td class="py-4 px-6 align-top">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm mb-1.5">Channel B</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Buletin Utama</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">940K</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm mb-1.5">Channel C</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Sinetron Petang</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">780K</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container/15 text-secondary text-label-sm font-label-sm mb-1.5">Channel D</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Keluarga Bahagia</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">610K</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm mb-1.5">Channel E</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Jejak Budaya</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">490K</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 2: 8:00 PM -->
+<tr class="hover:bg-surface/60 transition-colors">
+<td class="py-4 px-6 align-top">
+<span class="text-title-md font-title-md text-on-surface tabular-nums">8:00 PM</span>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">20:00 – 21:00</div>
+</td>
+<td class="py-4 px-6 align-top bg-surface-container-low/70">
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary text-label-sm font-label-sm">Own Channel</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm tabular-nums">▲ +4.2%</span>
+</div>
+<div class="text-title-lg font-title-lg text-on-surface">Drama Senja</div>
+<div class="flex items-center gap-4 mt-2 text-body-sm font-body-sm text-on-surface-variant tabular-nums">
+<span>Viewership: <strong class="text-on-surface font-semibold">1.65M</strong></span>
+<span>Share: <strong class="text-on-surface font-semibold">28.1%</strong></span>
+</div>
+</td>
+<td class="py-4 px-6 align-top">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm mb-1.5">Channel B</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Cinta Semalam</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">1.12M</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm mb-1.5">Channel C</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Roda Impian</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">860K</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container/15 text-secondary text-label-sm font-label-sm mb-1.5">Channel D</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Dapur Selebriti</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">720K</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm mb-1.5">Channel E</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Misteri Nusantara</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">540K</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 3: 9:00 PM -->
+<tr class="hover:bg-surface/60 transition-colors">
+<td class="py-4 px-6 align-top">
+<span class="text-title-md font-title-md text-on-surface tabular-nums">9:00 PM</span>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">21:00 – 22:00</div>
+</td>
+<td class="py-4 px-6 align-top bg-surface-container-low/70">
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary text-label-sm font-label-sm">Own Channel</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm tabular-nums">▲ +1.8%</span>
+</div>
+<div class="text-title-lg font-title-lg text-on-surface">Konsert Mingguan</div>
+<div class="flex items-center gap-4 mt-2 text-body-sm font-body-sm text-on-surface-variant tabular-nums">
+<span>Viewership: <strong class="text-on-surface font-semibold">1.52M</strong></span>
+<span>Share: <strong class="text-on-surface font-semibold">26.5%</strong></span>
+</div>
+</td>
+<td class="py-4 px-6 align-top">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm mb-1.5">Channel B</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Bintang Realiti</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">1.38M</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm mb-1.5">Channel C</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Aksi Mega</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">910K</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container/15 text-secondary text-label-sm font-label-sm mb-1.5">Channel D</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Komedi Malam</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">680K</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm mb-1.5">Channel E</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Dokumentari Alam</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">450K</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 4: 10:00 PM -->
+<tr class="hover:bg-surface/60 transition-colors">
+<td class="py-4 px-6 align-top">
+<span class="text-title-md font-title-md text-on-surface tabular-nums">10:00 PM</span>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">22:00 – 23:00</div>
+</td>
+<td class="py-4 px-6 align-top bg-surface-container-low/70">
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary text-label-sm font-label-sm">Own Channel</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm tabular-nums">▲ +2.1%</span>
+</div>
+<div class="text-title-lg font-title-lg text-on-surface">Buletin Malam</div>
+<div class="flex items-center gap-4 mt-2 text-body-sm font-body-sm text-on-surface-variant tabular-nums">
+<span>Viewership: <strong class="text-on-surface font-semibold">1.39M</strong></span>
+<span>Share: <strong class="text-on-surface font-semibold">24.9%</strong></span>
+</div>
+</td>
+<td class="py-4 px-6 align-top">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm mb-1.5">Channel B</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Warta Dunia</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">1.05M</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm mb-1.5">Channel C</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Filem Malam</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">990K</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container/15 text-secondary text-label-sm font-label-sm mb-1.5">Channel D</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Sukan Ekstra</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">590K</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm mb-1.5">Channel E</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Kisah Benar</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">410K</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 5: 11:00 PM -->
+<tr class="hover:bg-surface/60 transition-colors">
+<td class="py-4 px-6 align-top">
+<span class="text-title-md font-title-md text-on-surface tabular-nums">11:00 PM</span>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">23:00 – 00:00</div>
+</td>
+<td class="py-4 px-6 align-top bg-surface-container-low/70">
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary text-label-sm font-label-sm">Own Channel</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm tabular-nums">▼ -1.8%</span>
+</div>
+<div class="text-title-lg font-title-lg text-on-surface">Bicara Rakyat</div>
+<div class="flex items-center gap-4 mt-2 text-body-sm font-body-sm text-on-surface-variant tabular-nums">
+<span>Viewership: <strong class="text-on-surface font-semibold">0.94M</strong></span>
+<span>Share: <strong class="text-on-surface font-semibold">19.2%</strong></span>
+</div>
+</td>
+<td class="py-4 px-6 align-top">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-sm font-label-sm mb-1.5">Channel B</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Muzik Tengah Malam</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">760K</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm font-label-sm mb-1.5">Channel C</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Sinema Larut</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">880K</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-secondary-container/15 text-secondary text-label-sm font-label-sm mb-1.5">Channel D</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Sorotan Liga</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">510K</div>
+</div>
+<div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+<span class="inline-block px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm mb-1.5">Channel E</span>
+<div class="text-title-md font-title-md text-on-surface truncate">Renungan Malam</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">320K</div>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Subtle Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-inverse-surface text-inverse-on-surface text-body-md font-body-md border border-outline" id="toast">
+<span class="material-symbols-outlined text-[18px] text-inverse-primary">info</span>
+<span id="toastMessage">Action triggered</span>
+</div>
+<script>
+    const dashboardData = {
+      '11 Dec': {
+        fullDate: '11 Dec 2026',
+        filename: 'ratings_11Dec2026.gsheet',
+        viewership: '1.32M',
+        viewershipBadge: '▲ +2.4% vs yesterday',
+        viewershipPositive: true,
+        share: '22.9%',
+        shareBadge: '▲ +0.6% vs yesterday',
+        sharePositive: true,
+        highlights: [
+          '<strong>Drama Senja (8:00 PM)</strong> anchored Friday primetime with <strong>1.48M</strong> viewers and a <strong>25.4%</strong> share.',
+          '<strong>Berita Perdana (7:00 PM)</strong> delivered <strong>1.10M</strong> viewers, staying 190K ahead of Channel B\'s evening news.',
+          '<strong>Konsert Mingguan (9:00 PM)</strong> drew <strong>1.39M</strong> viewers in a competitive Friday entertainment slot.',
+          '<strong>Buletin Malam (10:00 PM)</strong> held steady at <strong>1.26M</strong> viewers with a <strong>+1.1%</strong> share lift.',
+          '<strong>Bicara Rakyat (11:00 PM)</strong> closed the night at <strong>0.89M</strong> viewers (<strong>-0.9%</strong> vs previous Friday).'
+        ],
+        rows: [
+          { time: '7:00 PM', range: '19:00 – 20:00', own: { program: 'Berita Perdana', viewership: '1.10M', share: '21.0%', delta: '▲ +1.5%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Buletin Utama', val: '910K' }, { ch: 'Channel C', prog: 'Sinetron Petang', val: '740K' }, { ch: 'Channel D', prog: 'Keluarga Bahagia', val: '580K' }, { ch: 'Channel E', prog: 'Jejak Budaya', val: '460K' } ] },
+          { time: '8:00 PM', range: '20:00 – 21:00', own: { program: 'Drama Senja', viewership: '1.48M', share: '25.4%', delta: '▲ +2.8%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Cinta Semalam', val: '1.05M' }, { ch: 'Channel C', prog: 'Roda Impian', val: '820K' }, { ch: 'Channel D', prog: 'Dapur Selebriti', val: '690K' }, { ch: 'Channel E', prog: 'Misteri Nusantara', val: '510K' } ] },
+          { time: '9:00 PM', range: '21:00 – 22:00', own: { program: 'Konsert Mingguan', viewership: '1.39M', share: '24.2%', delta: '▲ +1.2%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Bintang Realiti', val: '1.29M' }, { ch: 'Channel C', prog: 'Aksi Mega', val: '880K' }, { ch: 'Channel D', prog: 'Komedi Malam', val: '640K' }, { ch: 'Channel E', prog: 'Dokumentari Alam', val: '430K' } ] },
+          { time: '10:00 PM', range: '22:00 – 23:00', own: { program: 'Buletin Malam', viewership: '1.26M', share: '22.8%', delta: '▲ +1.1%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Warta Dunia', val: '990K' }, { ch: 'Channel C', prog: 'Filem Malam', val: '940K' }, { ch: 'Channel D', prog: 'Sukan Ekstra', val: '560K' }, { ch: 'Channel E', prog: 'Kisah Benar', val: '390K' } ] },
+          { time: '11:00 PM', range: '23:00 – 00:00', own: { program: 'Bicara Rakyat', viewership: '0.89M', share: '18.1%', delta: '▼ -0.9%', pos: false }, comp: [ { ch: 'Channel B', prog: 'Muzik Tengah Malam', val: '720K' }, { ch: 'Channel C', prog: 'Sinema Larut', val: '840K' }, { ch: 'Channel D', prog: 'Sorotan Liga', val: '490K' }, { ch: 'Channel E', prog: 'Renungan Malam', val: '300K' } ] }
+        ]
+      },
+      '12 Dec': {
+        fullDate: '12 Dec 2026',
+        filename: 'ratings_12Dec2026.gsheet',
+        viewership: '1.38M',
+        viewershipBadge: '▲ +4.5% vs yesterday',
+        viewershipPositive: true,
+        share: '23.8%',
+        shareBadge: '▲ +0.9% vs yesterday',
+        sharePositive: true,
+        highlights: [
+          '<strong>Drama Senja (8:00 PM)</strong> climbed to <strong>1.56M</strong> viewers and a <strong>26.9%</strong> share on Saturday night.',
+          '<strong>Berita Perdana (7:00 PM)</strong> reached <strong>1.14M</strong> viewers, maintaining a 210K lead over Channel B.',
+          '<strong>Konsert Mingguan (9:00 PM)</strong> surged to <strong>1.47M</strong> viewers with strong weekend family co-viewing.',
+          '<strong>Buletin Malam (10:00 PM)</strong> recorded <strong>1.33M</strong> viewers (<strong>+1.6%</strong> share gain).',
+          '<strong>Bicara Rakyat (11:00 PM)</strong> saw <strong>0.91M</strong> viewers (<strong>-1.2%</strong>) against Channel C\'s weekend movie.'
+        ],
+        rows: [
+          { time: '7:00 PM', range: '19:00 – 20:00', own: { program: 'Berita Perdana', viewership: '1.14M', share: '21.8%', delta: '▲ +2.2%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Buletin Utama', val: '930K' }, { ch: 'Channel C', prog: 'Sinetron Petang', val: '760K' }, { ch: 'Channel D', prog: 'Keluarga Bahagia', val: '590K' }, { ch: 'Channel E', prog: 'Jejak Budaya', val: '475K' } ] },
+          { time: '8:00 PM', range: '20:00 – 21:00', own: { program: 'Drama Senja', viewership: '1.56M', share: '26.9%', delta: '▲ +3.5%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Cinta Semalam', val: '1.08M' }, { ch: 'Channel C', prog: 'Roda Impian', val: '840K' }, { ch: 'Channel D', prog: 'Dapur Selebriti', val: '705K' }, { ch: 'Channel E', prog: 'Misteri Nusantara', val: '525K' } ] },
+          { time: '9:00 PM', range: '21:00 – 22:00', own: { program: 'Konsert Mingguan', viewership: '1.47M', share: '25.8%', delta: '▲ +1.6%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Bintang Realiti', val: '1.33M' }, { ch: 'Channel C', prog: 'Aksi Mega', val: '895K' }, { ch: 'Channel D', prog: 'Komedi Malam', val: '660K' }, { ch: 'Channel E', prog: 'Dokumentari Alam', val: '440K' } ] },
+          { time: '10:00 PM', range: '22:00 – 23:00', own: { program: 'Buletin Malam', viewership: '1.33M', share: '23.9%', delta: '▲ +1.6%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Warta Dunia', val: '1.02M' }, { ch: 'Channel C', prog: 'Filem Malam', val: '965K' }, { ch: 'Channel D', prog: 'Sukan Ekstra', val: '575K' }, { ch: 'Channel E', prog: 'Kisah Benar', val: '400K' } ] },
+          { time: '11:00 PM', range: '23:00 – 00:00', own: { program: 'Bicara Rakyat', viewership: '0.91M', share: '18.6%', delta: '▼ -1.2%', pos: false }, comp: [ { ch: 'Channel B', prog: 'Muzik Tengah Malam', val: '740K' }, { ch: 'Channel C', prog: 'Sinema Larut', val: '860K' }, { ch: 'Channel D', prog: 'Sorotan Liga', val: '500K' }, { ch: 'Channel E', prog: 'Renungan Malam', val: '310K' } ] }
+        ]
+      },
+      '13 Dec': {
+        fullDate: '13 Dec 2026',
+        filename: 'ratings_13Dec2026.gsheet',
+        viewership: '1.44M',
+        viewershipBadge: '▲ +4.3% vs yesterday',
+        viewershipPositive: true,
+        share: '24.9%',
+        shareBadge: '▲ +1.1% vs yesterday',
+        sharePositive: true,
+        highlights: [
+          '<strong>Drama Senja (8:00 PM)</strong> peaked for the week at <strong>1.68M</strong> viewers and a <strong>28.4%</strong> share.',
+          '<strong>Berita Perdana (7:00 PM)</strong> attracted <strong>1.20M</strong> viewers, outperforming Channel B by 250K viewers.',
+          '<strong>Konsert Mingguan (9:00 PM)</strong> hit <strong>1.55M</strong> viewers during Sunday\'s special guest episode.',
+          '<strong>Buletin Malam (10:00 PM)</strong> rose to <strong>1.41M</strong> viewers with a <strong>+2.3%</strong> share increase.',
+          '<strong>Bicara Rakyat (11:00 PM)</strong> held <strong>0.96M</strong> viewers (<strong>-1.4%</strong>) against Channel C\'s late-night blockbuster.'
+        ],
+        rows: [
+          { time: '7:00 PM', range: '19:00 – 20:00', own: { program: 'Berita Perdana', viewership: '1.20M', share: '22.7%', delta: '▲ +3.4%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Buletin Utama', val: '950K' }, { ch: 'Channel C', prog: 'Sinetron Petang', val: '790K' }, { ch: 'Channel D', prog: 'Keluarga Bahagia', val: '620K' }, { ch: 'Channel E', prog: 'Jejak Budaya', val: '495K' } ] },
+          { time: '8:00 PM', range: '20:00 – 21:00', own: { program: 'Drama Senja', viewership: '1.68M', share: '28.4%', delta: '▲ +4.5%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Cinta Semalam', val: '1.14M' }, { ch: 'Channel C', prog: 'Roda Impian', val: '870K' }, { ch: 'Channel D', prog: 'Dapur Selebriti', val: '730K' }, { ch: 'Channel E', prog: 'Misteri Nusantara', val: '550K' } ] },
+          { time: '9:00 PM', range: '21:00 – 22:00', own: { program: 'Konsert Mingguan', viewership: '1.55M', share: '26.8%', delta: '▲ +2.0%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Bintang Realiti', val: '1.40M' }, { ch: 'Channel C', prog: 'Aksi Mega', val: '920K' }, { ch: 'Channel D', prog: 'Komedi Malam', val: '690K' }, { ch: 'Channel E', prog: 'Dokumentari Alam', val: '460K' } ] },
+          { time: '10:00 PM', range: '22:00 – 23:00', own: { program: 'Buletin Malam', viewership: '1.41M', share: '25.2%', delta: '▲ +2.3%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Warta Dunia', val: '1.06M' }, { ch: 'Channel C', prog: 'Filem Malam', val: '1.01M' }, { ch: 'Channel D', prog: 'Sukan Ekstra', val: '600K' }, { ch: 'Channel E', prog: 'Kisah Benar', val: '415K' } ] },
+          { time: '11:00 PM', range: '23:00 – 00:00', own: { program: 'Bicara Rakyat', viewership: '0.96M', share: '19.5%', delta: '▼ -1.4%', pos: false }, comp: [ { ch: 'Channel B', prog: 'Muzik Tengah Malam', val: '770K' }, { ch: 'Channel C', prog: 'Sinema Larut', val: '890K' }, { ch: 'Channel D', prog: 'Sorotan Liga', val: '520K' }, { ch: 'Channel E', prog: 'Renungan Malam', val: '325K' } ] }
+        ]
+      },
+      '14 Dec': {
+        fullDate: '14 Dec 2026',
+        filename: 'ratings_14Dec2026.gsheet',
+        viewership: '1.42M',
+        viewershipBadge: '▲ +6.2% vs yesterday',
+        viewershipPositive: true,
+        share: '24.8%',
+        shareBadge: '▲ +1.4% vs yesterday',
+        sharePositive: true,
+        highlights: [
+          '<strong>Drama Senja (8:00 PM)</strong> led all primetime slots with <strong>1.65M</strong> viewers and a <strong>28.1%</strong> share, up 4.2% week-on-week.',
+          '<strong>Berita Perdana (7:00 PM)</strong> maintained strong early-evening momentum at <strong>1.18M</strong>, outperforming Channel B\'s news bulletin by 240K viewers.',
+          '<strong>Konsert Mingguan (9:00 PM)</strong> captured <strong>1.52M</strong> viewers despite stiff competition from Channel B\'s live reality finale.',
+          '<strong>Buletin Malam (10:00 PM)</strong> posted a <strong>+2.1%</strong> share gain, driven by high retention from the 9:00 PM concert lead-in.',
+          'Late-night talk show <strong>Bicara Rakyat (11:00 PM)</strong> dipped slightly (<strong>-1.8%</strong>) against Channel C\'s blockbuster movie rerun.'
+        ],
+        rows: [
+          { time: '7:00 PM', range: '19:00 – 20:00', own: { program: 'Berita Perdana', viewership: '1.18M', share: '22.4%', delta: '▲ +3.1%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Buletin Utama', val: '940K' }, { ch: 'Channel C', prog: 'Sinetron Petang', val: '780K' }, { ch: 'Channel D', prog: 'Keluarga Bahagia', val: '610K' }, { ch: 'Channel E', prog: 'Jejak Budaya', val: '490K' } ] },
+          { time: '8:00 PM', range: '20:00 – 21:00', own: { program: 'Drama Senja', viewership: '1.65M', share: '28.1%', delta: '▲ +4.2%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Cinta Semalam', val: '1.12M' }, { ch: 'Channel C', prog: 'Roda Impian', val: '860K' }, { ch: 'Channel D', prog: 'Dapur Selebriti', val: '720K' }, { ch: 'Channel E', prog: 'Misteri Nusantara', val: '540K' } ] },
+          { time: '9:00 PM', range: '21:00 – 22:00', own: { program: 'Konsert Mingguan', viewership: '1.52M', share: '26.5%', delta: '▲ +1.8%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Bintang Realiti', val: '1.38M' }, { ch: 'Channel C', prog: 'Aksi Mega', val: '910K' }, { ch: 'Channel D', prog: 'Komedi Malam', val: '680K' }, { ch: 'Channel E', prog: 'Dokumentari Alam', val: '450K' } ] },
+          { time: '10:00 PM', range: '22:00 – 23:00', own: { program: 'Buletin Malam', viewership: '1.39M', share: '24.9%', delta: '▲ +2.1%', pos: true }, comp: [ { ch: 'Channel B', prog: 'Warta Dunia', val: '1.05M' }, { ch: 'Channel C', prog: 'Filem Malam', val: '990K' }, { ch: 'Channel D', prog: 'Sukan Ekstra', val: '590K' }, { ch: 'Channel E', prog: 'Kisah Benar', val: '410K' } ] },
+          { time: '11:00 PM', range: '23:00 – 00:00', own: { program: 'Bicara Rakyat', viewership: '0.94M', share: '19.2%', delta: '▼ -1.8%', pos: false }, comp: [ { ch: 'Channel B', prog: 'Muzik Tengah Malam', val: '760K' }, { ch: 'Channel C', prog: 'Sinema Larut', val: '880K' }, { ch: 'Channel D', prog: 'Sorotan Liga', val: '510K' }, { ch: 'Channel E', prog: 'Renungan Malam', val: '320K' } ] }
+        ]
+      }
+    };
+
+    const channelBadgeClasses = {
+      'Channel B': 'bg-secondary-fixed text-on-secondary-fixed-variant',
+      'Channel C': 'bg-error-container text-on-error-container',
+      'Channel D': 'bg-secondary-container/15 text-secondary',
+      'Channel E': 'bg-tertiary-fixed text-on-tertiary-fixed-variant'
+    };
+
+    function selectDate(dateKey) {
+      const data = dashboardData[dateKey];
+      if (!data) return;
+
+      // Update tab styles
+      document.querySelectorAll('.date-tab').forEach(btn => {
+        if (btn.getAttribute('data-date') === dateKey) {
+          btn.className = 'date-tab px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary text-label-md font-label-md transition-colors';
+        } else {
+          btn.className = 'date-tab px-3.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low text-label-md font-label-md transition-colors';
+        }
+      });
+
+      // Update header date pill
+      document.getElementById('headerDateText').textContent = data.fullDate;
+
+      // Update KPIs
+      document.getElementById('kpiViewershipValue').textContent = data.viewership;
+      const vBadge = document.getElementById('kpiViewershipBadge');
+      vBadge.textContent = data.viewershipBadge;
+      vBadge.className = data.viewershipPositive
+        ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-md font-label-md'
+        : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-md font-label-md';
+
+      document.getElementById('kpiShareValue').textContent = data.share;
+      const sBadge = document.getElementById('kpiShareBadge');
+      sBadge.textContent = data.shareBadge;
+      sBadge.className = data.sharePositive
+        ? 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-md font-label-md'
+        : 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-md font-label-md';
+
+      // Update Key Highlights
+      const list = document.getElementById('highlightsList');
+      list.innerHTML = data.highlights.map((text, idx) => `
+        <li class="flex items-start gap-3">
+          <span class="flex-shrink-0 w-5 h-5 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm flex items-center justify-center mt-0.5">${idx + 1}</span>
+          <span>${text}</span>
+        </li>
+      `).join('');
+
+      // Update attachment filename
+      document.getElementById('attachmentFilename').textContent = data.filename;
+
+      // Update Primetime Performance table
+      const tbody = document.getElementById('primetimeTableBody');
+      tbody.innerHTML = data.rows.map(row => {
+        const deltaClass = row.own.pos
+          ? 'bg-tertiary-fixed text-on-tertiary-fixed-variant'
+          : 'bg-error-container text-on-error-container';
+        const compCards = row.comp.map(c => `
+          <div class="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
+            <span class="inline-block px-2 py-0.5 rounded-full ${channelBadgeClasses[c.ch]} text-label-sm font-label-sm mb-1.5">${c.ch}</span>
+            <div class="text-title-md font-title-md text-on-surface truncate">${c.prog}</div>
+            <div class="text-body-sm font-body-sm text-on-surface-variant mt-1 tabular-nums">${c.val}</div>
+          </div>
+        `).join('');
+
+        return `
+          <tr class="hover:bg-surface/60 transition-colors">
+            <td class="py-4 px-6 align-top">
+              <span class="text-title-md font-title-md text-on-surface tabular-nums">${row.time}</span>
+              <div class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">${row.range}</div>
+            </td>
+            <td class="py-4 px-6 align-top bg-surface-container-low/70">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary text-label-sm font-label-sm">Own Channel</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full ${deltaClass} text-label-sm font-label-sm tabular-nums">${row.own.delta}</span>
+              </div>
+              <div class="text-title-lg font-title-lg text-on-surface">${row.own.program}</div>
+              <div class="flex items-center gap-4 mt-2 text-body-sm font-body-sm text-on-surface-variant tabular-nums">
+                <span>Viewership: <strong class="text-on-surface font-semibold">${row.own.viewership}</strong></span>
+                <span>Share: <strong class="text-on-surface font-semibold">${row.own.share}</strong></span>
+              </div>
+            </td>
+            <td class="py-4 px-6 align-top">
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                ${compCards}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    let isEditing = false;
+    function toggleEditHighlights() {
+      isEditing = !isEditing;
+      const list = document.getElementById('highlightsList');
+      const label = document.getElementById('editHighlightsLabel');
+      if (isEditing) {
+        list.setAttribute('contenteditable', 'true');
+        list.classList.add('ring-2', 'ring-primary-container', 'rounded-lg', 'p-2');
+        label.textContent = 'Done';
+        list.focus();
+      } else {
+        list.removeAttribute('contenteditable');
+        list.classList.remove('ring-2', 'ring-primary-container', 'rounded-lg', 'p-2');
+        label.textContent = 'Edit';
+        showToast('Key Highlights updated');
+      }
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+  </script>
+
+
+</body></html>
