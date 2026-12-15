@@ -1,8 +1,18 @@
+import { onAuthStateChanged, type User } from 'firebase/auth';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DashboardView } from './components/DashboardView';
 import { ExportModal } from './components/ExportModal';
 import { UpdateDataView } from './components/UpdateDataView';
 import { DEFAULT_CHANNELS, INITIAL_REPORTS } from './data/initialRatings';
+import { auth } from './firebase';
+import {
+  loadOrSeedUserWorkspace,
+  resetWorkspaceInFirestore,
+  saveActiveDateSelection,
+  saveHighlightsInFirestore,
+  saveWorkspaceChannelsAndDate,
+  upsertReportInFirestore,
+} from './services/firestoreService';
 import { ActiveView, ChannelConfig, DailyReport, PrimetimeSlotRow } from './types/ratings';
 import { recalculateReportAggregates } from './utils/ratingsParser';
 
@@ -55,10 +65,54 @@ export default function App() {
     return reports['14 Dec'] ? '14 Dec' : orderedDateKeys[0];
   });
 
+  const [user, setUser] = useState<User | null>(null);
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  const showToast = useCallback(
+    (message: string, variant: 'info' | 'success' = 'info') => {
+      setToast({ message, variant });
+      if (toastTimerRef.current) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+      toastTimerRef.current = window.setTimeout(() => {
+        setToast(null);
+      }, 3000);
+    },
+    []
+  );
+
+  // Firebase Auth Readiness Gate & Cloud Workspace Hydration
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      setUser(currentUser);
+
+      if (!currentUser) return;
+
+      try {
+        const loaded = await loadOrSeedUserWorkspace(currentUser.uid);
+        setReports(loaded.reports);
+        setChannels(loaded.channels);
+        if (loaded.reports[loaded.activeDateKey]) {
+          setActiveDateKey(loaded.activeDateKey);
+        } else {
+          const firstKey = Object.keys(loaded.reports)[0];
+          if (firstKey) setActiveDateKey(firstKey);
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (msg.includes('Quota exceeded')) {
+          showToast('Firestore daily quota reached. Quota resets at midnight Pacific.', 'info');
+        } else {
+          showToast('Cloud sync failed. Check console for details.', 'info');
+        }
+      }
+    });
+
+    return () => unsubscribe();
+  }, [showToast]);
 
   useEffect(() => {
     try {
@@ -84,20 +138,14 @@ export default function App() {
     }
   }, [activeDateKey]);
 
-  const showToast = useCallback(
-    (message: string, variant: 'info' | 'success' = 'info') => {
-      setToast({ message, variant });
-      if (toastTimerRef.current) {
-        window.clearTimeout(toastTimerRef.current);
-      }
-      toastTimerRef.current = window.setTimeout(() => {
-        setToast(null);
-      }, 3000);
-    },
-    []
-  );
-
   const activeReport = reports[activeDateKey] || reports[orderedDateKeys[0]];
+
+  const handleSelectDate = (dateKey: string) => {
+    setActiveDateKey(dateKey);
+    if (user) {
+      saveActiveDateSelection(user.uid, channels, dateKey).catch(() => {});
+    }
+  };
 
   const handleUpdateHighlights = (dateKey: string, highlights: string[]) => {
     setReports((prev) => ({
@@ -107,6 +155,12 @@ export default function App() {
         highlights,
       },
     }));
+
+    if (user) {
+      saveHighlightsInFirestore(user.uid, dateKey, highlights).catch(() =>
+        showToast('Failed to sync highlights to cloud', 'info')
+      );
+    }
   };
 
   const handleSaveUpdateData = (
@@ -118,6 +172,8 @@ export default function App() {
     parsedTime: string
   ) => {
     setChannels(updatedChannels);
+    let savedReport: DailyReport | null = null;
+
     setReports((prev) => {
       const keys = Object.keys(prev);
       const currentIdx = keys.indexOf(dateKey);
@@ -131,11 +187,21 @@ export default function App() {
         lastParsedAt: parsedTime,
       };
       const recalculated = recalculateReportAggregates(draft, prevDayReport);
+      savedReport = recalculated;
       return {
         ...prev,
         [dateKey]: recalculated,
       };
     });
+
+    if (user && savedReport) {
+      const reportToPersist = savedReport;
+      Promise.all([
+        saveWorkspaceChannelsAndDate(user.uid, updatedChannels, dateKey),
+        upsertReportInFirestore(user.uid, reportToPersist, false),
+      ]).catch(() => showToast('Saved locally; cloud sync encountered an error', 'info'));
+    }
+
     setActiveView('dashboard');
     showToast(`Dashboard updated for ${reports[dateKey]?.fullDate || dateKey}`, 'success');
   };
@@ -181,6 +247,14 @@ export default function App() {
     }));
     setActiveDateKey(shortMonth);
     setActiveView('update');
+
+    if (user) {
+      Promise.all([
+        saveWorkspaceChannelsAndDate(user.uid, channels, shortMonth),
+        upsertReportInFirestore(user.uid, newReport, true),
+      ]).catch(() => showToast('Created locally; cloud sync encountered an error', 'info'));
+    }
+
     showToast(`Created report draft for ${fullDate}`, 'success');
   };
 
@@ -189,6 +263,13 @@ export default function App() {
     setChannels(DEFAULT_CHANNELS);
     setActiveDateKey('14 Dec');
     setActiveView('dashboard');
+
+    if (user) {
+      resetWorkspaceInFirestore(user.uid).catch(() =>
+        showToast('Reset locally; cloud sync encountered an error', 'info')
+      );
+    }
+
     showToast('Restored default daily ratings dataset', 'info');
   };
 
@@ -200,7 +281,7 @@ export default function App() {
           orderedDateKeys={orderedDateKeys}
           activeDateKey={activeDateKey}
           channels={channels}
-          onSelectDate={setActiveDateKey}
+          onSelectDate={handleSelectDate}
           onUpdateHighlights={handleUpdateHighlights}
           onNavigateToUpdate={() => setActiveView('update')}
           onOpenExport={() => setIsExportOpen(true)}

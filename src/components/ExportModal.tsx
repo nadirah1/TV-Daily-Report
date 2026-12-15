@@ -143,6 +143,9 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                     <h2 className="font-display text-[22px] leading-[28px] tracking-[-0.01em] font-semibold text-on-surface mt-1">
                       TV Daily Pulse — {report.weekday}, {report.fullDate}
                     </h2>
+                    <p className="text-[12px] text-on-surface-variant mt-1">
+                      Target audience: <strong className="font-semibold text-on-surface">Total Individual 4+</strong>
+                    </p>
                   </div>
                   <span className="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-[11px] font-semibold tracking-[0.03em] shrink-0">
                     {channels.own}

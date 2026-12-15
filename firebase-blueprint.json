@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "Workspace": {
+      "title": "Workspace",
+      "description": "User-owned broadcast analytics workspace storing custom channel labels.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the workspace owner."
+        },
+        "channels": {
+          "type": "object",
+          "description": "Display labels for own channel and four competitor channels."
+        },
+        "activeDateKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Currently selected report date key."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workspace was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workspace was last updated."
+        }
+      },
+      "required": ["ownerId", "channels", "activeDateKey", "createdAt", "updatedAt"]
+    },
+    "DailyReport": {
+      "title": "DailyReport",
+      "description": "Daily primetime TV ratings report including KPIs, highlights, and slot comparison rows.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the report owner."
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Short tab key such as 14 Dec."
+        },
+        "fullDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "description": "Formatted date label such as 14 Dec 2026."
+        },
+        "weekday": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "description": "Day of week label."
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Source spreadsheet filename."
+        },
+        "lastParsedAt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Timestamp label when source file was parsed."
+        },
+        "viewershipText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "viewershipMillions": {
+          "type": "number"
+        },
+        "viewershipDeltaText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "viewershipPositive": {
+          "type": "boolean"
+        },
+        "shareText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "sharePercent": {
+          "type": "number"
+        },
+        "shareDeltaText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "sharePositive": {
+          "type": "boolean"
+        },
+        "ytdViewership": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "ytdShare": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "sparklineViewership": {
+          "type": "array",
+          "description": "7-day trend points for viewership."
+        },
+        "sparklineShare": {
+          "type": "array",
+          "description": "7-day trend points for share."
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Up to 5 executive highlight bullets."
+        },
+        "rows": {
+          "type": "array",
+          "description": "Primetime slot comparison rows."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "dateKey",
+        "fullDate",
+        "weekday",
+        "filename",
+        "lastParsedAt",
+        "viewershipText",
+        "viewershipMillions",
+        "viewershipDeltaText",
+        "viewershipPositive",
+        "shareText",
+        "sharePercent",
+        "shareDeltaText",
+        "sharePositive",
+        "ytdViewership",
+        "ytdShare",
+        "sparklineViewership",
+        "sparklineShare",
+        "highlights",
+        "rows",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Stores each user's workspace configuration and channel names."
+    },
+    "/workspaces/{workspaceId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/DailyReport" },
+      "description": "Stores daily primetime TV performance reports belonging to a workspace."
+    }
+  }
+}

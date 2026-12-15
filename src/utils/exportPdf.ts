@@ -29,7 +29,13 @@ export function generateAndDownloadPdf(report: DailyReport, channels: ChannelCon
   doc.setTextColor(11, 28, 48);
   doc.text(`TV Daily Pulse — ${report.weekday}, ${report.fullDate}`, margin, y);
 
-  y += 14;
+  y += 16;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.setTextColor(67, 70, 85);
+  doc.text('Target audience: Total Individual 4+', margin, y);
+
+  y += 12;
   doc.setDrawColor(195, 198, 215);
   doc.line(margin, y, pageWidth - margin, y);
   y += 20;
@@ -159,6 +165,7 @@ export function generateAndDownloadPdf(report: DailyReport, channels: ChannelCon
 export function buildWhatsappSummaryText(report: DailyReport, channels: ChannelConfig): string {
   const lines: string[] = [
     `📊 *TV Daily Pulse — ${report.weekday}, ${report.fullDate}* (${channels.own})`,
+    `Target audience: Total Individual 4+`,
     '',
     `• *Overall Viewership:* ${report.viewershipText} (${report.viewershipDeltaText})`,
     `• *Overall Share:* ${report.shareText} (${report.shareDeltaText})`,

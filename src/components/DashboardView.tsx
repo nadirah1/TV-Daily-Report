@@ -125,14 +125,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <span className="material-symbols-outlined text-[18px] text-on-surface-variant">
                   calendar_today
                 </span>
-                <span>{report.fullDate}</span>
+                <span>{report.weekday}, {report.fullDate}</span>
                 <span className="material-symbols-outlined text-[18px] text-on-surface-variant">
                   expand_more
                 </span>
               </button>
 
               {dateMenuOpen && (
-                <div className="absolute right-0 mt-2 w-64 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xl p-2 z-50">
+                <div className="absolute right-0 mt-2 w-72 rounded-xl bg-surface-container-lowest border border-outline-variant shadow-xl p-2 z-50">
                   <div className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
                     Select Report Date
                   </div>
@@ -154,7 +154,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                               : 'text-on-surface hover:bg-surface-container-low'
                           }`}
                         >
-                          <span>{item.fullDate}</span>
+                          <span>{item.weekday}, {item.fullDate}</span>
                           <span className="text-[11px] text-on-surface-variant tabular-nums">
                             {item.viewershipText}
                           </span>
@@ -213,27 +213,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* Main Content Canvas */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 space-y-6">
-        {/* Global Date Switcher */}
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Report dates">
-          {orderedDateKeys.map((key) => {
-            const active = key === report.dateKey;
-            return (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => onSelectDate(key)}
-                className={
-                  active
-                    ? 'px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary text-[12px] font-semibold tracking-[0.02em] transition-colors whitespace-nowrap'
-                    : 'px-3.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low text-[12px] font-semibold tracking-[0.02em] transition-colors whitespace-nowrap'
-                }
-              >
-                {key}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-on-surface-variant">
+          <span>
+            Target audience:{' '}
+            <strong className="font-semibold text-on-surface">Total Individual 4+</strong>
+          </span>
         </div>
 
         {/* Top Section: 2-Column Layout */}
@@ -244,7 +228,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[12px] leading-[16px] tracking-[0.02em] font-semibold text-on-surface-variant uppercase">
-                  Current Day Viewership
+                  Viewership
                 </span>
                 <span className="material-symbols-outlined text-[20px] text-primary-container shrink-0">
                   visibility
@@ -254,9 +238,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <div className="font-display text-[36px] leading-[44px] tracking-[-0.02em] font-bold text-on-surface tabular-nums">
                   {report.viewershipText}
                 </div>
-                <p className="text-[12px] leading-[16px] text-on-surface-variant mt-1">
-                  Total primetime reach
-                </p>
               </div>
               <div>
                 <span
@@ -293,7 +274,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col justify-between">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[12px] leading-[16px] tracking-[0.02em] font-semibold text-on-surface-variant uppercase">
-                  Current Day Share
+                  Share
                 </span>
                 <span className="material-symbols-outlined text-[20px] text-primary-container shrink-0">
                   pie_chart
@@ -303,9 +284,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <div className="font-display text-[36px] leading-[44px] tracking-[-0.02em] font-bold text-on-surface tabular-nums">
                   {report.shareText}
                 </div>
-                <p className="text-[12px] leading-[16px] text-on-surface-variant mt-1">
-                  National market share
-                </p>
               </div>
               <div>
                 <span
